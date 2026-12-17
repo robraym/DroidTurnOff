@@ -31,6 +31,12 @@ public class DroidCommon {
     public static void turnOffScreen(final Context context) {
         // turn off screen
         try {
+            if (Build.VERSION.SDK_INT == Build.VERSION_CODES.O) {
+                Intent intent = new Intent(context, DroidTurnOffActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+                return;
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 if (DroidAccessibilityService.lockScreen()) {
                     return;

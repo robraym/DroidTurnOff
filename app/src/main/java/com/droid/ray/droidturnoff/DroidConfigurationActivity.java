@@ -71,9 +71,14 @@ public class DroidConfigurationActivity extends Activity {
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
         super.onCreate(savedInstanceState);
 
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.O) {
+            DroidTurnOffActivity.restoreTimeout(this);
+        }
+
         buildSettingsScreen();
 
-        if (!shouldUseAccessibilityLock() && !DroidShowDeviceAdmin.EnabledAdmin(this)) {
+        if (Build.VERSION.SDK_INT != Build.VERSION_CODES.O
+                && !shouldUseAccessibilityLock() && !DroidShowDeviceAdmin.EnabledAdmin(this)) {
             showDeviceAdminDialog();
         }
 
@@ -144,7 +149,8 @@ public class DroidConfigurationActivity extends Activity {
                 LinearLayout.LayoutParams.WRAP_CONTENT));
 
         TextView subtitle = new TextView(this);
-        subtitle.setText(R.string.configuracoes_subtitulo);
+        subtitle.setText(Build.VERSION.SDK_INT == Build.VERSION_CODES.O
+                ? R.string.configuracoes_subtitulo_android_8 : R.string.configuracoes_subtitulo);
         subtitle.setTextColor(COLOR_SECONDARY_TEXT);
         subtitle.setPadding(dp(34), 0, dp(18), dp(22));
         subtitle.setLineSpacing(dp(1), 1.0f);

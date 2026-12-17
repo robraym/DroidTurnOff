@@ -10,6 +10,7 @@
         <string name="title_activity_main">Turn Off</string>
         <string name="configuracoes_titulo">Configurações</string>
         <string name="configuracoes_subtitulo">Ative a acessibilidade para apagar a tela e escolha seus atalhos de uso rápido.</string>
+        <string name="configuracoes_subtitulo_android_8">Escolha seus atalhos para apagar a tela e manter o desbloqueio por digital.</string>
         <string name="txt_tela_Config">Acesso rápido</string>
         <string name="spf_usar_botao_flutuante">Opcional. Mostra um botão sobre outros apps para apagar a tela rapidamente.</string>
         <string name="txt_titulo">Botão flutuante</string>
@@ -40,5 +41,8 @@
         <string name="accessibility_disclosure_message">O Turn Off usa o serviço de Acessibilidade apenas para apagar a tela quando você toca no botão do app ou no botão flutuante. Isso mantém o desbloqueio por digital disponível. O app não lê sua tela, não monitora toques, não coleta senhas e não armazena nem compartilha dados pessoais.</string>
         <string name="accessibility_disclosure_decline">Agora não</string>
         <string name="accessibility_disclosure_accept">Aceito e abrir configurações</string>
+        <string name="timeout_permission_title">Permitir alterar configurações</string>
+        <string name="timeout_permission_message">No Android 8.0, o Turn Off reduz temporariamente o tempo para apagar a tela e depois restaura o valor anterior. Permita alterar as configurações do sistema para usar este recurso. O bloqueio seguirá as configurações do celular e pode não ser imediato.</string>
+        <string name="timeout_error">Não foi possível alterar o tempo para apagar a tela.</string>
 
 </resources>
