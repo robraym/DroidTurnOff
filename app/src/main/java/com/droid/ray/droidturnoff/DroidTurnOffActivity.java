@@ -22,6 +22,7 @@ public class DroidTurnOffActivity extends Activity {
     private static final String ORIGINAL_TIMEOUT = "original_timeout";
     private static final int TEMPORARY_TIMEOUT = 1000;
     private boolean receiverRegistered;
+    private boolean timeoutStarted;
     private final BroadcastReceiver screenOffReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -63,7 +64,9 @@ public class DroidTurnOffActivity extends Activity {
             if (!prefs.edit().putInt(ORIGINAL_TIMEOUT, previous).commit()) {
                 throw new IllegalStateException("Could not save screen timeout");
             }
-            registerReceiver(screenOffReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+            IntentFilter screenEvents = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+            screenEvents.addAction(Intent.ACTION_SCREEN_ON);
+            registerReceiver(screenOffReceiver, screenEvents);
             receiverRegistered = true;
             View blackScreen = new View(this);
             blackScreen.setBackgroundColor(Color.BLACK);
@@ -75,9 +78,19 @@ public class DroidTurnOffActivity extends Activity {
                     Settings.System.SCREEN_OFF_TIMEOUT, TEMPORARY_TIMEOUT)) {
                 throw new IllegalStateException("Could not set screen timeout");
             }
+            timeoutStarted = true;
         } catch (Exception e) {
             Log.e(DroidCommon.TAG, "Could not turn off screen using timeout", e);
             Toast.makeText(this, R.string.timeout_error, Toast.LENGTH_LONG).show();
+            finish();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (timeoutStarted) {
+            restoreTimeout(this);
             finish();
         }
     }
